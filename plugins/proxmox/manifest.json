@@ -3,8 +3,8 @@
   "manifestVersion": 1,
   "id": "proxmox",
   "name": "Proxmox VE",
-  "version": "1.0.0",
-  "publisher": "Dache",
+  "version": "1.0.1",
+  "publisher": "dache",
   "selfHosted": {
     "label": "Proxmox server",
     "hint": "pve.lan:8006, or 192.168.1.5:8006"

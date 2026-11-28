@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/drexfall/dache/main/schema/manifest.schema.json",
-  "title": "Dache plugin manifest",
+  "title": "dache plugin manifest",
   "$ref": "#/$defs/PluginManifest",
   "$defs": {
     "ActionSpec": {
@@ -20,10 +20,7 @@
           "$ref": "#/$defs/RequestSpec"
         },
         "body": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/kotlinxserializationjsonJsonElement"
-          }
+          "type": "object"
         },
         "inputs": {
           "type": "array",
@@ -400,6 +397,9 @@
         "dashboardUrl": {
           "type": "string"
         },
+        "icon": {
+          "type": "string"
+        },
         "limits": {
           "$ref": "#/$defs/LimitsSpec"
         },
@@ -422,7 +422,8 @@
         "auth",
         "capabilities",
         "validate",
-        "resources"
+        "resources",
+        "dashboardUrl"
       ],
       "additionalProperties": false
     },
@@ -1166,9 +1167,6 @@
         "displayName"
       ],
       "additionalProperties": false
-    },
-    "kotlinxserializationjsonJsonElement": {
-      "oneOf": []
     }
   }
 }

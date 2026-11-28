@@ -1,8 +1,8 @@
-# Dache plugin registry
+# dache plugin registry
 
-Provider plugins for [Dache](https://github.com/drexfall/dache). Each plugin is a JSON manifest: the hosts it may call, where the token goes, and how API responses map onto Dache's models. Manifests contain no code.
+Provider plugins for [dache](https://github.com/drexfall/dache). Each plugin is a JSON manifest: the hosts it may call, where the token goes, and how API responses map onto dache's models. Manifests contain no code. The app ships none of its own: every plugin it uses comes from here, picked on first launch or installed later from Plugins.
 
-This repository is private for now, so the app can't download the index anonymously yet. Making it public is all it takes to switch installs on; the URL the app uses doesn't change.
+The app downloads the index anonymously, so this repository has to be public; while it's private, a fresh install can't get past choosing its providers.
 
 ## Layout
 
@@ -17,7 +17,7 @@ scripts/                     what CI runs
 
 ## Adding or updating a plugin
 
-1. Write the manifest following the plugin author's guide in the Dache repo (`docs/writing-a-plugin.md`). Set `publisher`, `dashboardUrl`, `tokenUrl` and `tokenHelp`.
+1. Write the manifest following the plugin author's guide in the dache repo (`docs/writing-a-plugin.md`). Set `publisher`, `dashboardUrl`, `tokenUrl` and `tokenHelp`.
 2. Bump `version` (MAJOR.MINOR.PATCH) on every change. The app offers an update when the version is higher than the one it has.
 3. Record fixtures for at least the token check and each list, so `dache-plugin test` passes offline.
 4. Open a pull request. The Check workflow validates every manifest, runs fixture tests and builds an unsigned index.
@@ -60,4 +60,4 @@ If the key leaks, skip the wait: ship an app release pinning only the new key, t
 
 ## The CLI
 
-CI downloads `dache-plugin-<version>.zip` from this repo's `cli-<version>` release, built in the Dache repo with `./gradlew :tools:plugin-cli:distZip`. To move CI to a newer CLI, upload a new release and bump `CLI_VERSION`.
+CI downloads `dache-plugin-<version>.zip` from this repo's `cli-<version>` release, built in the dache repo with `./gradlew :tools:plugin-cli:distZip`. To move CI to a newer CLI, upload a new release and bump `CLI_VERSION`.

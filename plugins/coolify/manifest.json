@@ -3,8 +3,8 @@
   "manifestVersion": 1,
   "id": "coolify",
   "name": "Coolify",
-  "version": "1.0.0",
-  "publisher": "Dache",
+  "version": "1.0.1",
+  "publisher": "dache",
   "selfHosted": {
     "label": "Coolify server",
     "hint": "coolify.example.com, or 192.168.1.20:8000"
