@@ -11,24 +11,36 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   publish:
+    # A manual run from another branch must not publish that branch's plugins.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The push below sends its own token; nothing else in the job needs one stored in .git/config.
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+      - name: Fetch plugin-cli
+        id: cli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "path=$(scripts/fetch-cli.sh)" >> "$GITHUB_OUTPUT"
       - name: Check
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/check.sh "$(scripts/fetch-cli.sh)"
+          CLI: ${{ steps.cli.outputs.path }}
+        run: scripts/check.sh "$CLI"
       - name: Sign and publish
         env:
-          GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           DACHE_INDEX_KEY: ${{ secrets.DACHE_INDEX_KEY }}
-        run: scripts/publish.sh "$(scripts/fetch-cli.sh)"
+          CLI: ${{ steps.cli.outputs.path }}
+        run: scripts/publish.sh "$CLI"

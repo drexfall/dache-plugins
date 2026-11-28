@@ -5,11 +5,17 @@ on:
   push:
     branches-ignore: [index]
 
+# Checking only reads the repository and the plugin-cli release.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,4 +23,6 @@ jobs:
       - name: Validate, test and index
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/check.sh "$(scripts/fetch-cli.sh)"
+        run: |
+          cli="$(scripts/fetch-cli.sh)"
+          scripts/check.sh "$cli"

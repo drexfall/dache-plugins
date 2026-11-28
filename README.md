@@ -12,6 +12,7 @@ plugins/<id>/fixtures/       optional recorded responses for `dache-plugin test`
 plugins/<id>/test-settings   optional key=value lines passed as --setting to that test
 manifest.schema.json         JSON Schema for editors
 CLI_VERSION                  the plugin-cli release CI uses
+CLI_SHA256                   SHA-256 of that release's zip; CI refuses any other bytes
 scripts/                     what CI runs
 ```
 
@@ -31,7 +32,7 @@ Review before merging:
 
 ## Publishing
 
-Merging to `main` runs Publish: it checks everything again, builds `index.json`, signs it, and force-pushes the result to the `index` branch:
+Merging to `main` runs Publish: it checks everything again, builds `index.json`, signs it, and force-pushes the result to the `index` branch. A run whose commit is no longer the tip of `main` (an old run re-run, or a manual run from another branch) publishes nothing, so it can't sign older plugins with a newer serial.
 
 ```
 index.json                     plugins, versions, SHA-256 of each manifest, hosts, auth, capabilities
@@ -40,6 +41,10 @@ plugins/<id>/<version>.json    the manifests, byte for byte
 ```
 
 The app reads `https://raw.githubusercontent.com/drexfall/dache-plugins/index/index.json`, checks the signature against its pinned key, refuses an index whose `serial` is older than the last one it accepted, and checks each manifest's SHA-256 before installing.
+
+## Updating plugin-cli
+
+Publish runs the plugin-cli release with the signing key in its environment, so CI checks the zip against `CLI_SHA256` before unpacking it. Bump `CLI_VERSION` and `CLI_SHA256` together, from the release's own asset: `sha256sum dache-plugin-<version>.zip`.
 
 ## Signing key
 
