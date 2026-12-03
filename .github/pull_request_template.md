@@ -5,9 +5,12 @@ One kind of change per PR. A PR that mixes a new provider, a manifest edit and a
 
 ## Type of change
 
-- [ ] New plugin (`new/<provider-name>`)
-- [ ] Update to an existing plugin (`fix/<provider-name>`)
-- [ ] Script or workflow change (performance or security only)
+- [ ] Added a provider (`new/<provider-name>`)
+- [ ] Edited a provider (`fix/<provider-name>`)
+- [ ] Removed a provider
+- [ ] Edited scripts
+- [ ] Edited workflows
+- [ ] Miscellaneous
 
 ## What and why
 
