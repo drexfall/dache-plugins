@@ -74,7 +74,7 @@ After making desired changes, check everything locally (needs Java 17+):
 
 This validates every manifest, runs the tests and builds an unsigned index. Once done, open a pull request to be merged with `main`. GitHub pre-fills the body from the [PR template](./.github/pull_request_template.md): keep the sections that apply to your change and tick each box.
 
-The [verify workflow](./.github/workflows/check.yml) runs a verification for all manifests using Github Actions (similar to the local `./check.sh`)
+The [verify workflow](./.github/workflows/verify.yml) runs a verification for all manifests using Github Actions (similar to the local `./check.sh`)
 
 There are some points to keep in mind before pushing:
 
