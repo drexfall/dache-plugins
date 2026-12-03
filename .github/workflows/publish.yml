@@ -1,4 +1,4 @@
-name: Publish
+name: publish
 
 on:
   push:
@@ -11,11 +11,16 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write # push the index branch
+  pages: write # deploy the index to GitHub Pages
+  id-token: write # deploy-pages authenticates with OIDC
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -32,3 +37,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           DACHE_INDEX_KEY: ${{ secrets.DACHE_INDEX_KEY }}
         run: scripts/publish.sh "$(scripts/fetch-cli.sh)"
+      # publish.sh leaves the signed index in $RUNNER_TEMP/dache-index; serve exactly those files.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/dache-index
+      - id: deploy
+        uses: actions/deploy-pages@v4
